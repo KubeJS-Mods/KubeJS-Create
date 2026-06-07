@@ -58,9 +58,11 @@ public class KubeJSCreatePlugin implements KubeJSPlugin {
 
 	@Override
 	public void registerTypeWrappers(TypeWrapperRegistry registry) {
-		registry.register(ProcessingOutput.class, KubeCreateOutput::wrapProcessingOutput);
+    if (!registry.hasTypeWrapper(ProcessingOutput.class)) {
+        registry.register(ProcessingOutput.class, KubeCreateOutput::wrapProcessingOutput);
 	}
-
+}
+	
 	@Override
 	public void registerRecipeSchemas(RecipeSchemaRegistry registry) {
 		// conversion
